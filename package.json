@@ -1,0 +1,34 @@
+{
+    "name": "g-node-cli",
+    "version": "1.0.1",
+    "description": "A scaffolding tool for quickly creating projects",
+    "main": "dist/main.js",
+    "bin": {
+        "g-node-cli": "dist/main.js"
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "nodemon",
+        "start": "node dist/main.js"
+    },
+    "keywords": [
+        "scaffold",
+        "cli",
+        "template"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "degit": "^2.8.4",
+        "inquirer": "^8.2.6"
+    },
+    "devDependencies": {
+        "@types/degit": "^2.8.6",
+        "@types/inquirer": "^8.2.6",
+        "@types/node": "^25.3.5",
+        "chalk": "^4.1.2",
+        "nodemon": "^3.1.14",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}
