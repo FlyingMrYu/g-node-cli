@@ -27,3 +27,12 @@ tsconfig.json
 *.log
 .vscode/
 .idea/
+
+test/
+
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+doc.md
+nodemon.json

@@ -4,6 +4,7 @@ node_modules/
 # 构建产物
 dist/
 build/
+test/
 *.tsbuildinfo
 
 # 环境变量
