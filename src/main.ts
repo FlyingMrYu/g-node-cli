@@ -1,6 +1,7 @@
+#!/usr/bin/env node
 import inquirer from 'inquirer';
 import fs from 'fs/promises';
-import { spawn } from 'child_process';
+import { spawn } from 'cross-spawn';
 import chalk from 'chalk';
 
 const IGNORE_DIRS = new Set(['node_modules', '.git']);
@@ -147,14 +148,28 @@ async function runCLI(): Promise<void> {
 			{
 				type: 'confirm',
 				name: 'installDeps',
-				message: '是否自动执行 npm install 安装依赖？',
+				message: '是否安装依赖？',
 				default: true,
 			},
 		]);
 
 		if (installDeps) {
+			const { packageManager } = await inquirer.prompt([
+				{
+					type: 'list',
+					name: 'packageManager',
+					message: '选择包管理器安装依赖',
+					choices: [
+						{ name: 'npm', value: 'npm' },
+						{ name: 'yarn', value: 'yarn' },
+						{ name: 'pnpm', value: 'pnpm' },
+					],
+				},
+			]);
+			const isNpm = packageManager === 'npm';
+			const args = isNpm || packageManager === 'pnpm' ? ['install'] : ['install'];
 			console.log(chalk.blue('正在安装依赖...'));
-			await spawnAsync('npm', ['install'], { cwd: currentDir });
+			await spawnAsync(packageManager, args, { cwd: currentDir });
 			console.log(chalk.green('✅ 依赖安装完成！'));
 		}
 
