@@ -95,6 +95,8 @@ async function runCLI(): Promise<void> {
 				name: 'branch',
 				message: '选择拉取的分支',
 				choices: [
+					{ name: 'ng-app-bridge-http', value: 'ng-app-bridge-http' },
+					{ name: 'ng-loong', value: 'ng-loong' },
 					{ name: 'master', value: 'master' },
 					{ name: 'dev', value: 'dev' },
 					{ name: 'custom', value: 'custom' },
@@ -115,7 +117,7 @@ async function runCLI(): Promise<void> {
 				: (answers.branch as string);
 		const repoUrl =
 			answers.template === 'web-template'
-				? 'git@gitlab.haochang.tv:ypd-web/app-lts/happy-milk-tea-shop.git'
+				? 'git@gitlab.haochang.tv:web-frontend/web-template.git'
 				: (answers.customTemplateUrl as string).trim();
 
 		const currentDir = process.cwd();
@@ -140,7 +142,7 @@ async function runCLI(): Promise<void> {
 			}
 		}
 
-		console.log(chalk.blueBright(`\n正在拉取模板: ${repoUrl} (分支: ${branch}) ...`));
+		console.log(chalk.blueBright(`\n正在拉取模板(分支: ${branch}) ...`));
 		await gitArchiveToDir(repoUrl, branch, currentDir);
 		console.log(chalk.greenBright('\n✅ 模板拉取成功！'));
 
