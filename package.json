@@ -1,6 +1,6 @@
 {
     "name": "g-node-cli",
-    "version": "1.0.1",
+    "version": "1.0.9",
     "description": "A scaffolding tool for quickly creating projects",
     "main": "dist/main.js",
     "bin": {
@@ -19,6 +19,7 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
+        "chalk": "^4.1.2",
         "degit": "^2.8.4",
         "inquirer": "^8.2.6"
     },
@@ -26,7 +27,6 @@
         "@types/degit": "^2.8.6",
         "@types/inquirer": "^8.2.6",
         "@types/node": "^25.3.5",
-        "chalk": "^4.1.2",
         "nodemon": "^3.1.14",
         "ts-node": "^10.9.2",
         "typescript": "^5.9.3"
