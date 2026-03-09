@@ -1,0 +1,29 @@
+# 源码（发布已编译的 dist）
+src/
+*.ts
+!*.d.ts
+
+# 开发与测试
+node_modules/
+coverage/
+*.test.ts
+*.spec.ts
+__tests__/
+.eslintrc*
+.prettierrc*
+tsconfig.json
+
+# 版本控制与 CI
+.git/
+.gitignore
+.github/
+
+# 文档与杂项（按需保留 README 可删除此行）
+# README.md
+
+# 开发调试
+.env
+.env.*
+*.log
+.vscode/
+.idea/
