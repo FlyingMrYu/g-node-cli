@@ -1,10 +1,10 @@
 {
-    "name": "g-node-cli",
-    "version": "1.0.19",
+    "name": "party-create-cli",
+    "version": "1.0.0",
     "description": "A scaffolding tool for quickly creating projects",
     "main": "dist/main.js",
     "bin": {
-        "g-node-cli": "dist/main.js"
+        "party-create-cli": "dist/main.js"
     },
     "scripts": {
         "build": "tsc",
